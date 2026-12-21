@@ -1,0 +1,138 @@
+﻿<Page x:Class="TESTDEMKA.Pages.ProductPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:TESTDEMKA.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="ProductPage">
+
+    <Grid Background="#FFFBF7">
+        <TextBlock Text="Информация о товаре"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Top"
+                   Margin="0,25,0,0"
+                   FontFamily="Georgia"
+                   FontSize="26"
+                   FontWeight="Bold"
+                   Foreground="#9B72C2"/>
+
+        <StackPanel HorizontalAlignment="Left"
+                    VerticalAlignment="Top"
+                    Margin="55,100,0,0"
+                    Width="390">
+
+            <TextBlock Text="Название товара"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       Foreground="#9B72C2"/>
+            <TextBox x:Name="NameProduct"
+                     IsReadOnly="True"
+                     Margin="0,5,0,15"
+                     FontSize="15"/>
+
+            <TextBlock Text="Производитель"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       Foreground="#9B72C2"/>
+            <TextBox x:Name="ManufacturerText"
+                     IsReadOnly="True"
+                     Margin="0,5,0,15"
+                     FontSize="15"/>
+
+            <TextBlock Text="Категория"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       Foreground="#9B72C2"/>
+            <TextBox x:Name="CategoryText"
+                     IsReadOnly="True"
+                     Margin="0,5,0,15"
+                     FontSize="15"/>
+
+            <TextBlock Text="Подкатегория"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       Foreground="#9B72C2"/>
+            <TextBox x:Name="SubcategoryText"
+                     IsReadOnly="True"
+                     Margin="0,5,0,15"
+                     FontSize="15"/>
+
+            <TextBlock Text="Описание"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       Foreground="#9B72C2"/>
+            <TextBox x:Name="DescriptionText"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     Height="75"
+                     Margin="0,5,0,15"
+                     FontSize="14"/>
+
+            <TextBlock Text="Состав"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       Foreground="#9B72C2"/>
+            <TextBox x:Name="CompositionText"
+                     IsReadOnly="True"
+                     TextWrapping="Wrap"
+                     AcceptsReturn="True"
+                     Height="65"
+                     Margin="0,5,0,15"
+                     FontSize="14"/>
+
+            <TextBlock Text="Цена"
+                       FontFamily="Georgia"
+                       FontSize="16"
+                       Foreground="#9B72C2"/>
+            <TextBox x:Name="PriceText"
+                     IsReadOnly="True"
+                     Margin="0,5,0,15"
+                     FontSize="15"/>
+
+            <Button Content="Вернуться в каталог"
+                    Height="35"
+                    Background="#9B72C2"
+                    Foreground="White"
+                    FontFamily="Georgia"
+                    FontSize="15"
+                    Click="BackButton_Click"/>
+        </StackPanel>
+
+        <Border HorizontalAlignment="Left"
+                VerticalAlignment="Top"
+                Margin="490,115,0,0"
+                Width="250"
+                Height="250"
+                Background="#EFE6F5"
+                CornerRadius="10">
+            <Image x:Name="ProductImage"
+                   Stretch="Uniform"
+                   Margin="10"/>
+        </Border>
+
+        <TextBlock x:Name="SizesText"
+                   HorizontalAlignment="Left"
+                   VerticalAlignment="Top"
+                   Margin="490,390,0,0"
+                   Width="270"
+                   TextWrapping="Wrap"
+                   FontFamily="Georgia"
+                   FontSize="15"
+                   Foreground="#9B72C2"/>
+        <Button x:Name="BackButton"
+        Content="Назад в каталог"
+        HorizontalAlignment="Left"
+        VerticalAlignment="Top"
+        Margin="490,410,0,0"
+        Width="250"
+        Height="35"
+        Background="#9B72C2"
+        Foreground="White"
+        FontFamily="Georgia"
+        FontSize="15"
+        Click="BackButton_Click"/>
+    </Grid>
+</Page>
