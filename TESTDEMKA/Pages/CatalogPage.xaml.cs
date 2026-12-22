@@ -26,7 +26,6 @@ namespace TESTDEMKA.Pages
             InitializeComponent();
             ListCatalog.ItemsSource = AppConnect.BeatuBD.Products.ToList();
             Fill();
-            ListCatalog.ItemsSource = productsList();
         }
 
         public void Fill()
@@ -37,14 +36,11 @@ namespace TESTDEMKA.Pages
             SortBox.SelectedIndex = 0;
 
             FillBox.Items.Add("Все категории");
-
-            var categories = AppConnect.BeatuBD.Categories.ToList();
-
+            var categories = AppConnect.BeatuBD.Categories;
             foreach (var c in categories)
             {
                 FillBox.Items.Add(c.CategoryName);
             }
-
             FillBox.SelectedIndex = 0;
         }
 
@@ -54,25 +50,15 @@ namespace TESTDEMKA.Pages
             {
                 List<Products> products = AppConnect.BeatuBD.Products.ToList();
 
-                if (StrText != null && !string.IsNullOrWhiteSpace(StrText.Text))
+                if (StrText != null)
                 {
-                    string search = StrText.Text.ToLower();
-
-                    products = products.Where(x =>
-                        x.ProductName.ToLower().Contains(search) ||
-                        x.Manufacturer.ToLower().Contains(search) ||
-                        x.Description.ToLower().Contains(search)
-                    ).ToList();
+                    products = products.Where(x => x.ProductName.ToLower().Contains(StrText.Text.ToLower())).ToList();
+                    products = products.Where(x => x.Description.ToLower().Contains(StrText.Text.ToLower())).ToList();
                 }
 
                 if (FillBox.SelectedIndex > 0)
                 {
-                    int categoryID = AppConnect.BeatuBD.Categories
-                        .ToList()[FillBox.SelectedIndex - 1].CategoryID;
-
-                    products = products.Where(x =>
-                        x.Subcategories.CategoryID == categoryID
-                    ).ToList();
+                    products = products.Where(x => x.SubcategoryID == FillBox.SelectedIndex).ToList();
                 }
 
                 if (SortBox.SelectedIndex > 0)
@@ -89,76 +75,36 @@ namespace TESTDEMKA.Pages
                     }
                 }
 
-                QnText.Text = "Найдено " + products.Count + " товаров";
-
+                if (products.Count > 0)
+                {
+                    QnText.Text = "Найдено " + products.Count + " товаров";
+                }
+                else 
+                {
+                    QnText.Text = "Найдено 0 товаров";
+                }
                 return products.ToArray();
+
             }
             catch
             {
-                return new Products[0];
+                return null;
             }
         }
 
         private void SortBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (SortBox.SelectedIndex >= 0)
                 ListCatalog.ItemsSource = productsList();
         }
 
         private void FillBox_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-            if (FillBox.SelectedIndex >= 0)
                 ListCatalog.ItemsSource = productsList();
         }
 
         private void StrText_TextChanged(object sender, TextChangedEventArgs e)
         {
             ListCatalog.ItemsSource = productsList();
-        }
-
-        private void AddButton_Click(object sender, RoutedEventArgs e)
-        {
-            // Здесь будет переход на страницу добавления товара
-        }
-
-        private void DeleteButton_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                var selectedItem = ListCatalog.SelectedItem as Products;
-
-                if (selectedItem == null)
-                {
-                    MessageBox.Show("Выберите товар для удаления");
-                    return;
-                }
-
-                var result = MessageBox.Show(
-                    "Вы действительно хотите удалить данный товар?",
-                    "Удаление товара",
-                    MessageBoxButton.YesNo,
-                    MessageBoxImage.Question);
-
-                if (result != MessageBoxResult.Yes)
-                    return;
-
-                var item = AppConnect.BeatuBD.Products
-                    .FirstOrDefault(x => x.ProductID == selectedItem.ProductID);
-
-                if (item != null)
-                {
-                    AppConnect.BeatuBD.Products.Remove(item);
-                    AppConnect.BeatuBD.SaveChanges();
-                }
-
-                ListCatalog.ItemsSource = productsList();
-
-                MessageBox.Show("Товар успешно удалён");
-            }
-            catch
-            {
-                MessageBox.Show("Не удалось удалить товар. Возможно, он используется в заказах или на складе.");
-            }
         }
 
         private void ListCatalog_MouseDoubleClick(object sender, MouseButtonEventArgs e)
