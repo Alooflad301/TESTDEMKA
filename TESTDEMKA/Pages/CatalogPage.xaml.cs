@@ -26,6 +26,22 @@ namespace TESTDEMKA.Pages
             InitializeComponent();
             ListCatalog.ItemsSource = AppConnect.BeatuBD.Products.ToList();
             Fill();
+            var mw = Application.Current.MainWindow as MainWindow;
+            mw.fio.Text = CurrentUser.User?.FIO ?? "Гость";
+        }
+
+        private void StatusText_Loaded(object sender, RoutedEventArgs e)
+        {
+            TextBlock text = (TextBlock)sender;
+            Products product = (Products)text.DataContext;
+
+            int quantity = product.Stock_Items.Sum(x => x.AvailableQuantity);
+
+            bool low = quantity <= 3;
+
+            text.Text = low ? "Мало" : "Много";
+            text.Foreground = (Brush)new BrushConverter().ConvertFrom(
+                low ? "#FF8080" : "#D2F6E7");
         }
 
         public void Fill()
@@ -113,6 +129,11 @@ namespace TESTDEMKA.Pages
             {
                 AppFrame.framemain.Navigate(new ProductPage(selectedProduct));
             }
+        }
+        private void Exit_Click(object sender, RoutedEventArgs e)
+        {
+            CurrentUser.User = null;
+            AppFrame.framemain.Navigate(new AutPage());
         }
     }
 }

@@ -113,8 +113,7 @@
                     Background="#EFE6F5"
                     CornerRadius="10"
                     Padding="10">
-                    <Image x:Name="ProductImage"
-                       Stretch="Uniform"/>
+                    <Image Stretch="Uniform" Source="{Binding CurrentPhoto}"/>
                 </Border>
 
                 <TextBlock x:Name="SizesText"

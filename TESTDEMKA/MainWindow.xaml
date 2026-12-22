@@ -8,7 +8,26 @@
         MinHeight="600"
         MinWidth="900"
         Title="MainWindow" Height="700" Width="1000">
-    <Grid>
+    <DockPanel>
+        <Border DockPanel.Dock="Top"
+            Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <Image Grid.Column="0" Source="/Images/Чудо Обувь.png"
+                   Height="48" Stretch="Uniform"/>
+                <TextBlock Grid.Column="1" Text="Чудо Обувь"
+                       FontSize="22" FontWeight="Bold"
+                       VerticalAlignment="Center" Margin="15,0,0,0"/>
+                <TextBlock x:Name="fio" Grid.Column="2"
+                       VerticalAlignment="Center" FontSize="14"/>
+            </Grid>
+        </Border>
+
         <Frame x:Name="FrameMain" NavigationUIVisibility="Hidden"/>
-    </Grid>
+    </DockPanel>
 </Window>

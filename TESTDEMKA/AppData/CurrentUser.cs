@@ -18,4 +18,8 @@ namespace TESTDEMKA.AppData
 
         public static bool IsUser => User?.Roles?.RoleName == "Пользователь";
     }
+    public partial class Users
+    {
+        public string FIO => $"{LastName} {FirstName} {MiddleName}".Trim();
+    }
 }

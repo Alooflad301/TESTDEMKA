@@ -41,26 +41,6 @@ namespace TESTDEMKA.Pages
             CategoryText.Text = product.Subcategories.Categories.CategoryName;
             SubcategoryText.Text = product.Subcategories.SubcategoryName;
 
-            // Загрузка фотографии товара
-            if (!string.IsNullOrWhiteSpace(product.ImagePath))
-            {
-                string imagePath = System.IO.Path.Combine(
-                    AppDomain.CurrentDomain.BaseDirectory,
-                    "..\\..\\Images\\",
-                    product.ImagePath);
-
-                if (System.IO.File.Exists(imagePath))
-                {
-                    BitmapImage bitmap = new BitmapImage();
-                    bitmap.BeginInit();
-                    bitmap.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmap.UriSource = new Uri(System.IO.Path.GetFullPath(imagePath));
-                    bitmap.EndInit();
-
-                    ProductImage.Source = bitmap;
-                }
-            }
-
             // Размеры и остатки товара
             var stock = AppConnect.BeatuBD.Stock_Items
                 .Where(x => x.ProductID == product.ProductID)
